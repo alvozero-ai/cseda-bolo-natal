@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bolo Natal CSeda em 3D — CSeda × AUREA</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Bolo Natal CSeda em 3D e realidade aumentada — CSeda">
+<meta property="og:description" content="Toque em “Ver na sua mesa” e coloque o bolo à sua frente, em tamanho real.">
+<script type="module" src="model-viewer.min.js"></script>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f6f3ee; color: #2b2622; }
+  header { padding: 18px 20px 6px; text-align: center; }
+  .brand { letter-spacing: .32em; font-size: 12px; color: #7a5c22; font-weight: 700; }
+  h1 { margin: 6px 0 2px; font-size: 20px; line-height: 1.2; font-weight: 650; }
+  p.sub { margin: 0; color: #574f48; font-size: 14px; }
+  model-viewer { width: 100%; height: calc(100% - 210px); min-height: 360px; background: radial-gradient(circle at 50% 40%, #ffffff 0%, #efe9e0 70%); --poster-color: transparent; }
+  .ar { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 14px 26px; font-size: 16px; font-weight: 600; background: #2b2622; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.18); cursor: pointer; white-space: nowrap; }
+  footer { padding: 10px 20px 18px; text-align: center; font-size: 14px; color: #3f3934; line-height: 1.45; }
+  .hint { display: block; max-width: 520px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 8px 14px; }
+  .nohint { display: none; }
+  .botoes { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin: 8px auto 0; max-width: 520px; }
+  .botoes a { flex: 1 1 200px; text-decoration:none; text-align:center; border-radius: 999px; padding: 13px 18px; font-size: 15px; font-weight: 600; background:#7a5c22; color:#fff; }
+  .botoes a.sec { background:#fff; color:#2b2622; border:1px solid #d9cfc2; }
+  .aviso { display:none; max-width:520px; margin: 0 auto 8px; background:#fff4d6; border:1px solid #e8c875; border-radius:12px; padding:10px 14px; font-size:14px; color:#4a3b16; text-align:left; }
+  .botoes button { flex: 1 1 200px; border-radius: 999px; padding: 13px 18px; font-size: 15px; font-weight: 600; background:#fff; color:#2b2622; border:1px solid #8a7f73; cursor:pointer; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+  .expirou { display:flex; align-items:center; justify-content:center; height: 60vh; padding: 24px; text-align:center; color:#6d645c; font-size:16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AUREA</div>
+  <h1>Bolo Natal CSeda</h1>
+  <p class="sub" style="margin-bottom:4px">CSeda · Galeria · Salão de Chá · Arte</p>
+  <p class="sub">Arraste para girar · use dois dedos para ampliar</p>
+</header>
+<main>
+<model-viewer id="mv" src="prato.glb" ios-src="prato.usdz" alt="Bolo em 3D: Bolo Natal CSeda em forma de árvore de Natal, cobertura verde em ondas de buttercream, laço vermelho no topo, bolinhas douradas, vermelhas e verdes, estrelinhas e confeitos, sobre suporte de bolo de madeira com pé"
+  ar ar-modes="scene-viewer quick-look webxr" ar-scale="fixed" ar-placement="floor"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="4000" rotation-per-second="8deg"
+  camera-orbit="0deg 78deg auto" field-of-view="auto" min-camera-orbit="auto 20deg 0.5m" max-camera-orbit="auto 100deg 2m"
+  shadow-intensity="1" shadow-softness="0.9" exposure="0.95" environment-image="neutral" loading="eager">
+  <button slot="ar-button" class="ar">Ver na sua mesa</button>
+</model-viewer>
+</main>
+<footer>
+  <div class="aviso" id="aviso"><b>Para ver na sua mesa:</b> o WhatsApp não deixa abrir a realidade aumentada no Android.
+    Toque no botão <b>Abrir no Chrome</b> aqui em baixo (ou em <b>⋮</b> no canto da tela → <b>Abrir no navegador</b>) e depois em <b>Ver na sua mesa</b>.</div>
+  <span class="hint" id="hint">No celular, toque em <b>Ver na sua mesa</b> e aponte a câmera para a mesa.</span>
+  <span class="hint nohint" id="desk">Abra este link no celular (iPhone ou Android) para ver o bolo na sua mesa em realidade aumentada.</span>
+  <div class="aviso" id="semra">Não foi possível abrir a realidade aumentada neste celular. Você pode girar e ampliar o bolo aqui em cima com os dedos.
+    Para ver na mesa, instale na Play Store o app <b>Google</b> e o <b>“Serviços do Google Play para RA”</b> e tente de novo no Chrome.</div>
+  <div class="botoes">
+    <a id="b-chrome" href="#" style="display:none">Abrir no Chrome para ver na mesa</a>
+    <a id="b-ios" rel="ar" href="prato.usdz"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1" height="1" style="display:none">Ver na mesa (iPhone)</a>
+    <a id="b-and" class="sec" href="#">Ver na mesa (Android)</a>
+    <button type="button" id="ouvir" aria-pressed="false">Ouvir descrição</button>
+  </div>
+  <p class="sub" style="margin-top:10px;font-size:13px">Prévia feita a partir de uma única foto. Medidas estimadas.</p>
+</footer>
+<script>
+  // prévia temporária: expira em 14/12/2026 12:00 (Brasília) = 15:00 UTC
+  const EXPIRA = new Date('2026-12-14T15:00:00Z');
+  if (new Date() > EXPIRA) {
+    document.body.innerHTML = '<header><div class="brand">AUREA</div></header><div class="expirou">Esta prévia expirou.<br>Fale com a AUREA para ver o seu bolo em 3D de novo.</div>';
+  }
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  // navegador interno (WhatsApp, Instagram, Facebook...) — no Android é um WebView ("; wv)") que não abre a RA
+  const interno = /FBAN|FBAV|FB_IAB|Messenger|Instagram|WhatsApp|Line\//i.test(ua) || (android && /; wv\)/.test(ua));
+  const pagina = location.href.split('#')[0];
+  const semHash = pagina.replace(/^https?:\/\//, '');
+  // Android: visualizador de RA do Google (Scene Viewer); se falhar, volta para esta página com aviso em português
+  const glb = new URL('prato.glb', pagina).href;
+  const titulo = encodeURIComponent('Bolo Natal CSeda — CSeda');
+  document.getElementById('b-and').href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(glb) +
+    '&mode=ar_preferred&resizable=false&title=' + titulo +
+    '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' +
+    encodeURIComponent(pagina + '#sem-ra') + ';end;';
+  // Android dentro do WhatsApp: botão que reabre esta mesma página no Chrome
+  const bChrome = document.getElementById('b-chrome');
+  bChrome.href = 'intent://' + semHash + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(pagina) + ';end;';
+  if (ios) document.getElementById('b-and').style.display = 'none';
+  if (android) document.getElementById('b-ios').style.display = 'none';
+  if (android && interno) document.getElementById('aviso').style.display = 'block';
+  if (android && interno) {
+    bChrome.style.display = '';
+    document.getElementById('b-and').textContent = 'Tentar ver na mesa aqui';
+  }
+  if (location.hash === '#sem-ra') document.getElementById('semra').style.display = 'block';
+  const mv = document.getElementById('mv');
+  mv && mv.addEventListener('load', () => {
+    if (!mv.canActivateAR) { document.getElementById('hint').classList.add('nohint'); document.getElementById('desk').classList.remove('nohint'); }
+  });
+  // acessibilidade: ouvir a descrição do bolo (voz do próprio celular, em português)
+  const DESCR = 'Bolo Natal CSeda. Bolo em forma de árvore de Natal, com cobertura verde de buttercream em ondas, laço vermelho no topo, bolinhas douradas, vermelhas e verdes, estrelinhas e confeitos. Ele vem sobre um suporte de bolo de madeira com pé. Toque em Ver na sua mesa para colocar o bolo à sua frente, em tamanho real, pela câmera do celular.';
+  const bOuvir = document.getElementById('ouvir');
+  if (!('speechSynthesis' in window)) bOuvir.style.display = 'none';
+  bOuvir.addEventListener('click', () => {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); bOuvir.textContent = 'Ouvir descrição'; bOuvir.setAttribute('aria-pressed','false'); return; }
+    const u = new SpeechSynthesisUtterance(DESCR); u.lang = 'pt-BR'; u.rate = 0.95;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('pt-br'));
+    if (v) u.voice = v;
+    u.onend = () => { bOuvir.textContent = 'Ouvir descrição'; bOuvir.setAttribute('aria-pressed','false'); };
+    speechSynthesis.speak(u); bOuvir.textContent = 'Parar descrição'; bOuvir.setAttribute('aria-pressed','true');
+  });
+</script>
+</body>
+</html>
